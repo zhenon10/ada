@@ -1,0 +1,38 @@
+# Secrets - never commit
+.env
+*.env
+!.env.example
+
+# Local tooling state (not project source)
+.claude/
+
+# .NET build output
+bin/
+obj/
+out/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# local-ai-service: Python venv, downloaded models/binaries (large, machine-specific — see
+# README.md "Local AI Setup" for how to regenerate these)
+local-ai-service/.venv/
+local-ai-service/piper/
+local-ai-service/models/
+local-ai-service/__pycache__/
+local-ai-service/.piper_tmp/
+*.pyc

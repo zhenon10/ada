@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ada — MBFTech AI Sesli Asistan</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <div class="brand">
+        <span class="brand__logo">ADA</span>
+        <span class="brand__subtitle">MBFTech AI Voice Assistant</span>
+      </div>
+      <div class="status" id="connectionStatus" data-state="disconnected">
+        <span class="status__dot"></span>
+        <span class="status__label">Bağlı değil</span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <button id="startButton" class="btn btn--primary" type="button">Konuşmaya Başla</button>
+      <button id="stopButton" class="btn btn--secondary" type="button" disabled>Durdur</button>
+      <span class="mic-status" id="micStatus"></span>
+    </section>
+
+    <section class="panel" id="pipelinePanel">
+      <h2 class="panel__title">Pipeline Durumu</h2>
+      <div class="pipeline-stages">
+        <span class="pipeline-stage" id="stageMic" data-active="false">Mikrofon</span>
+        <span class="pipeline-stage" id="stageWs" data-active="false">WebSocket</span>
+        <span class="pipeline-stage" id="stageVad" data-active="false">VAD</span>
+        <span class="pipeline-stage" id="stageStt" data-active="false">STT</span>
+        <span class="pipeline-stage" id="stageLlm" data-active="false">LLM</span>
+        <span class="pipeline-stage" id="stageTts" data-active="false">TTS</span>
+      </div>
+      <pre class="latency-display" id="latencyDisplay" hidden></pre>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__title">Konuşma</h2>
+      <div class="transcript" id="transcript">
+        <p class="transcript__hint">
+          "Konuşmaya Başla" düğmesine basıp mikrofon erişimine izin verin, ardından Türkçe konuşun.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel panel--error" id="errorPanel" hidden>
+      <h2 class="panel__title">Hata</h2>
+      <div class="error-list" id="errorList"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
