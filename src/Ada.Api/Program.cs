@@ -1,4 +1,5 @@
 using Ada.Api.Health;
+using Ada.Api.Telephony;
 using Ada.Api.Voice;
 using Ada.Core;
 using Ada.Infrastructure.Logging;
@@ -37,6 +38,7 @@ app.UseStaticFiles();
 app.MapAdaHealth();
 app.MapLocalAiHealth();
 app.MapVoiceWebSocket();
+app.MapTwilioTelephony();
 
 app.Run();
 
