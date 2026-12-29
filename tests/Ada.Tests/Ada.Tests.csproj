@@ -10,6 +10,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Required because this project references Ada.Api, an ASP.NET Core app, so its assembly
+         can load against the shared framework (also enables WebApplicationFactory tests later). -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.12" />
@@ -24,6 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Ada.Api\Ada.Api.csproj" />
     <ProjectReference Include="..\..\src\Ada.Core\Ada.Core.csproj" />
     <ProjectReference Include="..\..\src\Ada.Infrastructure\Ada.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Ada.Voice\Ada.Voice.csproj" />
